@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>منوی دیجیتال | کافه ورسا</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+    <header class="cafe-header">
+        <div class="header-overlay"></div>
+        <div class="header-content">
+            <div class="cafe-badge">منوی دیجیتال</div>
+            <h1 class="cafe-title">کافه ورسا</h1>
+            <p class="cafe-subtitle">عطر قهوه تازه، طعم لحظه‌های ماندگار</p>
+            <div class="cafe-meta">
+                <span>🕒 همه‌روزه ۸:۰۰ تا ۲۳:۳۰</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="sticky-controls">
+        <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" placeholder="جستجو در منوی کافه ورسا...">
+            <button id="clearSearch" class="clear-btn" aria-label="پاک کردن جستجو">&times;</button>
+        </div>
+
+        <nav class="categories-nav" id="categoriesNav">
+            <button class="cat-btn active" data-category="all">همه آیتم‌ها</button>
+            <button class="cat-btn" data-category="hot-coffee">قهوه گرم</button>
+            <button class="cat-btn" data-category="cold-coffee">قهوه سرد</button>
+            <button class="cat-btn" data-category="mocktail">ماکتیل و اسموتی</button>
+            <button class="cat-btn" data-category="tea">چای و دمنوش</button>
+            <button class="cat-btn" data-category="dessert">کیک و دسر</button>
+            <button class="cat-btn" data-category="breakfast">صبحانه و میان‌وعده</button>
+        </nav>
+    </div>
+
+    <main class="menu-container">
+        <div class="section-header">
+            <h2 id="currentCategoryTitle">همه آیتم‌ها</h2>
+            <span id="itemsCount" class="items-count"></span>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-icon">☕</div>
+            <h3>موردی پیدا نشد!</h3>
+            <p>عبارت دیگری را جستجو کنید یا دسته‌بندی را تغییر دهید.</p>
+        </div>
+    </main>
+
+    <footer class="cafe-footer">
+        <p>کافه ورسا • لحظات خوشی را برای شما آرزومندیم</p>
+    </footer>
+
+    <!-- دکمه سبد خرید جمع‌وجور و شناور در گوشه پایین راست صفحه -->
+    <button id="floatingCartBtn" class="floating-cart-pill" aria-label="مشاهده سبد خرید">
+        <div class="pill-icon-wrap">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span class="pill-badge" id="cartBadgeCount">۰</span>
+        </div>
+        <span class="pill-label" id="cartPillLabel">سبد خرید</span>
+    </button>
+
+    <!-- پنجره سبد خرید -->
+    <div id="cartModal" class="modal-backdrop">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h3>سبد سفارش شما</h3>
+                <button id="closeCartBtn" class="close-modal-btn" aria-label="بستن">&times;</button>
+            </div>
+
+            <div class="modal-body" id="cartItemsContainer"></div>
+
+            <div class="modal-footer" id="cartFooter">
+                <div class="order-inputs">
+                    <div class="input-group">
+                        <label for="tableNumber">شماره میز:</label>
+                        <input type="text" id="tableNumber" placeholder="مثلاً: ۴" inputmode="numeric">
+                    </div>
+                    <div class="input-group">
+                        <label for="orderNote">توضیحات سفارش (اختیاری):</label>
+                        <input type="text" id="orderNote" placeholder="مثلاً: بدون شکر، کم‌یخ...">
+                    </div>
+                </div>
+
+                <div class="total-row">
+                    <span>جمع کل قابل پرداخت:</span>
+                    <strong id="modalTotalPrice">۰ تومان</strong>
+                </div>
+
+                <div class="modal-actions">
+                    <button id="clearCartBtn" class="secondary-btn">حذف همه</button>
+                    <button id="submitOrderBtn" class="primary-btn">ثبت و نمایش به سالن‌دار</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- رسید نهایی نمایش به سالن‌دار -->
+    <div id="receiptModal" class="modal-backdrop">
+        <div class="modal-sheet receipt-sheet">
+            <div class="receipt-check">✓</div>
+            <h3>سفارش آماده ارائه است</h3>
+            <p class="receipt-hint">لطفاً این صفحه را به باریستا یا سالن‌دار کافه ورسا نشان دهید</p>
+            <div id="receiptDetails" class="receipt-box"></div>
+            <button id="closeReceiptBtn" class="primary-btn" style="width: 100%; margin-top: 16px;">بستن</button>
+        </div>
+    </div>
+
+    <script src="assets/data.js"></script>
+    <script src="assets/app.js"></script>
+</body>
+</html>
